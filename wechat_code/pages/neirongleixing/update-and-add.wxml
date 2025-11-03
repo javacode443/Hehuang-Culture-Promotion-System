@@ -1,0 +1,32 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+
+    <!-- 无   neirongleixing 普  -->
+    <view class="item-box">
+        <view class="item-label">内容类型</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.neirongleixing==true}}"  placeholder="内容类型" model:value="{{neirongleixing}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

@@ -1,0 +1,99 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+
+    <!-- 无   jingdianmingcheng 普  -->
+    <view class="item-box">
+        <view class="item-label">景点名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jingdianmingcheng==true}}"  placeholder="景点名称" model:value="{{jingdianmingcheng}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadjingdiantupian">
+    <view   class="item-label">景点图片</view>
+    <image  src="{{jingdiantupianPath?jingdiantupianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+
+    <!-- 无   menpiaojiage 普  -->
+    <view class="item-box">
+        <view class="item-label">门票价格</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.menpiaojiage==true}}"  placeholder="门票价格" model:value="{{menpiaojiage}}" />
+    </view>
+
+
+    <!-- 无   kaifangshijian 普  -->
+    <view class="item-box">
+        <view class="item-label">开放时间</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.kaifangshijian==true}}"  placeholder="开放时间" model:value="{{kaifangshijian}}" />
+    </view>
+
+
+    <!-- 无   jingdiandizhi 普  -->
+    <view class="item-box">
+        <view class="item-label">景点地址</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jingdiandizhi==true}}"  placeholder="景点地址" model:value="{{jingdiandizhi}}" />
+    </view>
+
+    <com-edit></com-edit>
+
+    <!-- 无   storeupnum 普  -->
+    <view class="item-box">
+        <view class="item-label">收藏数量</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.storeupnum==true}}"  placeholder="收藏数量" model:value="{{storeupnum}}" />
+    </view>
+
+<view class="item-box"  >
+    <view class="item-label">购票须知</view>
+
+    <textarea model:value="{{goupiaoxuzhi}}" placeholder="购票须知"     data-info="{{goupiaoxuzhi}}" maxlength="300" id="goupiaoxuzhi"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

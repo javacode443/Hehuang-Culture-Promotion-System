@@ -1,0 +1,72 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+
+    <!-- 无   dianyingmingcheng 普  -->
+    <view class="item-box">
+        <view class="item-label">电影名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.dianyingmingcheng==true}}"  placeholder="电影名称" model:value="{{dianyingmingcheng}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploaddianyingfengmian">
+    <view   class="item-label">电影封面</view>
+    <image  src="{{dianyingfengmianPath?dianyingfengmianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+
+    <!-- 无   daoyan 普  -->
+    <view class="item-box">
+        <view class="item-label">导演</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.daoyan==true}}"  placeholder="导演" model:value="{{daoyan}}" />
+    </view>
+
+
+    <!-- 无   zhuyan 普  -->
+    <view class="item-box">
+        <view class="item-label">主演</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.zhuyan==true}}"  placeholder="主演" model:value="{{zhuyan}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">上映时间</view>
+        <picker   class="down-item-picker"    mode="date" value="{{shangyingshijian}}"  bindchange="shangyingshijianChange" >
+            <view class="down-item-picker-text">  {{shangyingshijian}}</view>
+        </picker>
+    </view>
+
+    <com-edit></com-edit>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

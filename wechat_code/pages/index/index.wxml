@@ -1,0 +1,527 @@
+<view class="index-container">
+    <view class="content">
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#33333330'   indicator-active-color="#ff9933"   autoplay="{{true}}"  circular="{{true}}">
+        <swiper-item class="swiper-item"  wx:for="{{swiperList}}" wx:if="{{index<=2}}" wx:key="{{index}}"       >
+            <image src="{{item.img}}" mode="aspectFill"   class="swiper-img"></image>
+            <view   wx:if="true"  class="swiper-title">{{item.title}}</view>
+        </swiper-item>
+    </swiper>
+
+<!-- 菜单栏menu -->
+
+
+        <view wx:if="{{true}}"   class="grid-box">
+
+            <view wx:for="{{frontMenuList}}" wx:key="index" class="grid-box-item">
+                <view wx:if="{{item.child.length >1}}" data-item="{{item}}" bind:tap="selectTap">
+                    <text class="iconfont {{item.fontClass}} grid-icon" />
+                    <text class="item-munu">{{item.menu}}</text>
+                </view>
+
+                <view wx:else="" data-item="{{item}}" bind:tap="menuTap">
+                    <text class="iconfont {{item.fontClass}} grid-icon" />
+                    <text class="item-munu">{{item.menu}}</text>
+                </view>
+
+            </view>
+
+            <com-popup id="bottomFrame" className="buttom-popup">
+                <view bind:tap="cancelShow" style="display: flex;justify-content: flex-end;margin:20rpx 40rpx 0 0;">取消</view>
+                <view data-myitem="{{myitem}}" bind:tap="tomenuTap" wx:for="{{childItem}}" wx:for-item="myitem" wx:for-index="childindex" style="height: 100%;height: 88rpx;margin:20rpx 0;text-align: center;line-height: 88rpx;border-width: 0 0 2rpx 0;border-style: solid;border-color: #eee;" wx:key="{{childindex}}">
+                    {{myitem.menu}}
+                </view>
+
+
+            </com-popup>
+
+
+
+        </view>
+
+
+<!-- 商品推荐 -->
+
+
+
+
+
+<view class="max-list-box">
+
+<view class="goods-list-title-box">
+
+<view class="goods-list-title-text">景点信息</view>
+<text bind:tap="checkMoreTap" data-tablename="jingdianxinxi"  class="goods-list-title-more" >更多</text>
+</view>
+
+<!--  样式1,2,3oook-->
+
+<!--  样式444oook-->
+
+<!--  样式5-->
+<view class="list-six" >
+<view  class="list-box">
+    <view class="list-item-top"  catchtap="toDetail"
+          data-tablename="jingdianxinxi"
+          data-item="{{homejingdianxinxiList[0]}}"   >
+<view  wx:if="{{true}}"  class="list-item-top-title">{{homejingdianxinxiList[0].jingdianmingcheng}}</view>
+<image  src="{{homejingdianxinxiList[0].jingdiantupian}}" mode="aspectFill" class="list-item-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-top-title">门票价格:{{homejingdianxinxiList[0].menpiaojiage}}</view>
+<view  wx:if="{{true}}"  class="list-item-top-title">开放时间:{{homejingdianxinxiList[0].kaifangshijian}}</view>
+<view  wx:if="{{true}}"  class="list-item-top-title">景点地址:{{homejingdianxinxiList[0].jingdiandizhi}}</view>
+    </view>
+    <view class="list-center-box">
+        <view class="list-item-left-box"  catchtap="toDetail"
+              data-tablename="jingdianxinxi"
+              data-item="{{homejingdianxinxiList[1]}}"   >
+            <view class="list-item-center-left-top">
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">{{homejingdianxinxiList[1].jingdianmingcheng}}</view>
+<image  src="{{homejingdianxinxiList[1].jingdiantupian}}" mode="aspectFill" class="list-item-center-left-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">门票价格:{{homejingdianxinxiList[1].menpiaojiage}}</view>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">开放时间:{{homejingdianxinxiList[1].kaifangshijian}}</view>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">景点地址:{{homejingdianxinxiList[1].jingdiandizhi}}</view>
+            </view>
+            <view class="list-item-center-left-bottom" catchtap="toDetail"
+                  data-tablename="jingdianxinxi"
+                  data-item="{{homejingdianxinxiList[2]}}" >
+                                                            <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">{{homejingdianxinxiList[2].jingdianmingcheng}}</view>
+                                                                                <image  src="{{homejingdianxinxiList[2].jingdiantupian}}" mode="aspectFill" class="list-item-center-left-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">门票价格:{{homejingdianxinxiList[2].menpiaojiage}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">开放时间:{{homejingdianxinxiList[2].kaifangshijian}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">景点地址:{{homejingdianxinxiList[2].jingdiandizhi}}</view>
+                                                                                                                                                                                                                                    </view>
+
+        </view>
+        <view class="list-item-right-box" >
+            <view  class="list-item-right-top" catchtap="toDetail"
+                   data-tablename="jingdianxinxi"
+                   data-item="{{homejingdianxinxiList[3]}}"   >
+                                                            <view  wx:if="{{true}}"  class="list-item-right-top-title">{{homejingdianxinxiList[3].jingdianmingcheng}}</view>
+                                                                                <image  src="{{homejingdianxinxiList[3].jingdiantupian}}" mode="aspectFill" class="list-item-right-top-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">门票价格:{{homejingdianxinxiList[3].menpiaojiage}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">开放时间:{{homejingdianxinxiList[3].kaifangshijian}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">景点地址:{{homejingdianxinxiList[3].jingdiandizhi}}</view>
+                                                                                                                                                                                                                        
+            </view>
+            <view  class="list-item-right-bottom" catchtap="toDetail"
+                   data-tablename="jingdianxinxi"
+                   data-item="{{homejingdianxinxiList[4]}}"   >
+                                                            <view  wx:if="{{true}}"  class="list-item-right-bottom-title">{{homejingdianxinxiList[4].jingdianmingcheng}}</view>
+                                                                                <image  src="{{homejingdianxinxiList[4].jingdiantupian}}" mode="aspectFill" class="list-item-right-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">门票价格:{{homejingdianxinxiList[4].menpiaojiage}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">开放时间:{{homejingdianxinxiList[4].kaifangshijian}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">景点地址:{{homejingdianxinxiList[4].jingdiandizhi}}</view>
+                                                                                                                                                                                                                        
+            </view>
+        </view>
+    </view>
+
+        <view class="list-item-bottom-box"  catchtap="toDetail"
+          data-tablename="jingdianxinxi"
+          data-item="{{homejingdianxinxiList[5]}}"   >
+<view  wx:if="{{true}}"  class="list-item-bottom-title">景点信息：{{homejingdianxinxiList[5].jingdianmingcheng}}</view>
+<image  src="{{homejingdianxinxiList[5].jingdiantupian}}" mode="aspectFill" class="list-item-bottom-img"/>
+<view  wx:if="{{true}}"  class="list-item-bottom-title">景点信息：{{homejingdianxinxiList[5].menpiaojiage}}</view>
+<view  wx:if="{{true}}"  class="list-item-bottom-title">景点信息：{{homejingdianxinxiList[5].kaifangshijian}}</view>
+<view  wx:if="{{true}}"  class="list-item-bottom-title">景点信息：{{homejingdianxinxiList[5].jingdiandizhi}}</view>
+    </view>
+</view>
+
+</view>
+<!--  样式7ok-->
+<!--  样式8OK-->
+<!--  默认样式9ok-->
+
+</view>
+
+
+
+
+
+
+<view class="max-list-box">
+
+<view class="goods-list-title-box">
+
+<view class="goods-list-title-text">河湟文化</view>
+<text bind:tap="checkMoreTap" data-tablename="hehuangwenhua"  class="goods-list-title-more" >更多</text>
+</view>
+
+<!--  样式1,2,3oook-->
+
+<!--  样式444oook-->
+
+<!--  样式5-->
+<view class="list-six" >
+<view  class="list-box">
+    <view class="list-item-top"  catchtap="toDetail"
+          data-tablename="hehuangwenhua"
+          data-item="{{homehehuangwenhuaList[0]}}"   >
+<view  wx:if="{{true}}"  class="list-item-top-title">{{homehehuangwenhuaList[0].biaoti}}</view>
+<image  src="{{homehehuangwenhuaList[0].fengmian}}" mode="aspectFill" class="list-item-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-top-title">内容类型:{{homehehuangwenhuaList[0].neirongleixing}}</view>
+<view  wx:if="{{true}}"  class="list-item-top-title">上传时间:{{homehehuangwenhuaList[0].shangchuanshijian}}</view>
+    </view>
+    <view class="list-center-box">
+        <view class="list-item-left-box"  catchtap="toDetail"
+              data-tablename="hehuangwenhua"
+              data-item="{{homehehuangwenhuaList[1]}}"   >
+            <view class="list-item-center-left-top">
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">{{homehehuangwenhuaList[1].biaoti}}</view>
+<image  src="{{homehehuangwenhuaList[1].fengmian}}" mode="aspectFill" class="list-item-center-left-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">内容类型:{{homehehuangwenhuaList[1].neirongleixing}}</view>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">上传时间:{{homehehuangwenhuaList[1].shangchuanshijian}}</view>
+            </view>
+            <view class="list-item-center-left-bottom" catchtap="toDetail"
+                  data-tablename="hehuangwenhua"
+                  data-item="{{homehehuangwenhuaList[2]}}" >
+                                                            <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">{{homehehuangwenhuaList[2].biaoti}}</view>
+                                                                                <image  src="{{homehehuangwenhuaList[2].fengmian}}" mode="aspectFill" class="list-item-center-left-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">内容类型:{{homehehuangwenhuaList[2].neirongleixing}}</view>
+                                                                                                                    <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">上传时间:{{homehehuangwenhuaList[2].shangchuanshijian}}</view>
+                                                                                                                                                            </view>
+
+        </view>
+        <view class="list-item-right-box" >
+            <view  class="list-item-right-top" catchtap="toDetail"
+                   data-tablename="hehuangwenhua"
+                   data-item="{{homehehuangwenhuaList[3]}}"   >
+                                                            <view  wx:if="{{true}}"  class="list-item-right-top-title">{{homehehuangwenhuaList[3].biaoti}}</view>
+                                                                                <image  src="{{homehehuangwenhuaList[3].fengmian}}" mode="aspectFill" class="list-item-right-top-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">内容类型:{{homehehuangwenhuaList[3].neirongleixing}}</view>
+                                                                                                                    <view  wx:if="{{true}}"  class="list-item-right-top-title">上传时间:{{homehehuangwenhuaList[3].shangchuanshijian}}</view>
+                                                                                                                                                
+            </view>
+            <view  class="list-item-right-bottom" catchtap="toDetail"
+                   data-tablename="hehuangwenhua"
+                   data-item="{{homehehuangwenhuaList[4]}}"   >
+                                                            <view  wx:if="{{true}}"  class="list-item-right-bottom-title">{{homehehuangwenhuaList[4].biaoti}}</view>
+                                                                                <image  src="{{homehehuangwenhuaList[4].fengmian}}" mode="aspectFill" class="list-item-right-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">内容类型:{{homehehuangwenhuaList[4].neirongleixing}}</view>
+                                                                                                                    <view  wx:if="{{true}}"  class="list-item-right-bottom-title">上传时间:{{homehehuangwenhuaList[4].shangchuanshijian}}</view>
+                                                                                                                                                
+            </view>
+        </view>
+    </view>
+
+        <view class="list-item-bottom-box"  catchtap="toDetail"
+          data-tablename="hehuangwenhua"
+          data-item="{{homehehuangwenhuaList[5]}}"   >
+<view  wx:if="{{true}}"  class="list-item-bottom-title">河湟文化：{{homehehuangwenhuaList[5].biaoti}}</view>
+<image  src="{{homehehuangwenhuaList[5].fengmian}}" mode="aspectFill" class="list-item-bottom-img"/>
+    </view>
+</view>
+
+</view>
+<!--  样式7ok-->
+<!--  样式8OK-->
+<!--  默认样式9ok-->
+
+</view>
+
+
+
+
+
+
+<view class="max-list-box">
+
+<view class="goods-list-title-box">
+
+<view class="goods-list-title-text">宣传视频</view>
+<text bind:tap="checkMoreTap" data-tablename="xuanchuanshipin"  class="goods-list-title-more" >更多</text>
+</view>
+
+<!--  样式1,2,3oook-->
+
+<!--  样式444oook-->
+
+<!--  样式5-->
+<view class="list-six" >
+<view  class="list-box">
+    <view class="list-item-top"  catchtap="toDetail"
+          data-tablename="xuanchuanshipin"
+          data-item="{{homexuanchuanshipinList[0]}}"   >
+<view  wx:if="{{true}}"  class="list-item-top-title">{{homexuanchuanshipinList[0].biaoti}}</view>
+<image  src="{{homexuanchuanshipinList[0].fengmian}}" mode="aspectFill" class="list-item-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-top-title">内容类型:{{homexuanchuanshipinList[0].neirongleixing}}</view>
+    </view>
+    <view class="list-center-box">
+        <view class="list-item-left-box"  catchtap="toDetail"
+              data-tablename="xuanchuanshipin"
+              data-item="{{homexuanchuanshipinList[1]}}"   >
+            <view class="list-item-center-left-top">
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">{{homexuanchuanshipinList[1].biaoti}}</view>
+<image  src="{{homexuanchuanshipinList[1].fengmian}}" mode="aspectFill" class="list-item-center-left-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">内容类型:{{homexuanchuanshipinList[1].neirongleixing}}</view>
+            </view>
+            <view class="list-item-center-left-bottom" catchtap="toDetail"
+                  data-tablename="xuanchuanshipin"
+                  data-item="{{homexuanchuanshipinList[2]}}" >
+                                                            <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">{{homexuanchuanshipinList[2].biaoti}}</view>
+                                                                                <image  src="{{homexuanchuanshipinList[2].fengmian}}" mode="aspectFill" class="list-item-center-left-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">内容类型:{{homexuanchuanshipinList[2].neirongleixing}}</view>
+                                                                                                                                                                                                </view>
+
+        </view>
+        <view class="list-item-right-box" >
+            <view  class="list-item-right-top" catchtap="toDetail"
+                   data-tablename="xuanchuanshipin"
+                   data-item="{{homexuanchuanshipinList[3]}}"   >
+                                                            <view  wx:if="{{true}}"  class="list-item-right-top-title">{{homexuanchuanshipinList[3].biaoti}}</view>
+                                                                                <image  src="{{homexuanchuanshipinList[3].fengmian}}" mode="aspectFill" class="list-item-right-top-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">内容类型:{{homexuanchuanshipinList[3].neirongleixing}}</view>
+                                                                                                                                                                                    
+            </view>
+            <view  class="list-item-right-bottom" catchtap="toDetail"
+                   data-tablename="xuanchuanshipin"
+                   data-item="{{homexuanchuanshipinList[4]}}"   >
+                                                            <view  wx:if="{{true}}"  class="list-item-right-bottom-title">{{homexuanchuanshipinList[4].biaoti}}</view>
+                                                                                <image  src="{{homexuanchuanshipinList[4].fengmian}}" mode="aspectFill" class="list-item-right-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">内容类型:{{homexuanchuanshipinList[4].neirongleixing}}</view>
+                                                                                                                                                                                    
+            </view>
+        </view>
+    </view>
+
+        <view class="list-item-bottom-box"  catchtap="toDetail"
+          data-tablename="xuanchuanshipin"
+          data-item="{{homexuanchuanshipinList[5]}}"   >
+<view  wx:if="{{true}}"  class="list-item-bottom-title">宣传视频：{{homexuanchuanshipinList[5].biaoti}}</view>
+<image  src="{{homexuanchuanshipinList[5].fengmian}}" mode="aspectFill" class="list-item-bottom-img"/>
+    </view>
+</view>
+
+</view>
+<!--  样式7ok-->
+<!--  样式8OK-->
+<!--  默认样式9ok-->
+
+</view>
+
+
+
+
+
+
+<view class="max-list-box">
+
+<view class="goods-list-title-box">
+
+<view class="goods-list-title-text">电影推荐</view>
+<text bind:tap="checkMoreTap" data-tablename="dianyingtuijian"  class="goods-list-title-more" >更多</text>
+</view>
+
+<!--  样式1,2,3oook-->
+
+<!--  样式444oook-->
+
+<!--  样式5-->
+<view class="list-six" >
+<view  class="list-box">
+    <view class="list-item-top"  catchtap="toDetail"
+          data-tablename="dianyingtuijian"
+          data-item="{{homedianyingtuijianList[0]}}"   >
+<view  wx:if="{{true}}"  class="list-item-top-title">{{homedianyingtuijianList[0].dianyingmingcheng}}</view>
+<image  src="{{homedianyingtuijianList[0].dianyingfengmian}}" mode="aspectFill" class="list-item-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-top-title">导演:{{homedianyingtuijianList[0].daoyan}}</view>
+<view  wx:if="{{true}}"  class="list-item-top-title">主演:{{homedianyingtuijianList[0].zhuyan}}</view>
+<view  wx:if="{{true}}"  class="list-item-top-title">上映时间:{{homedianyingtuijianList[0].shangyingshijian}}</view>
+    </view>
+    <view class="list-center-box">
+        <view class="list-item-left-box"  catchtap="toDetail"
+              data-tablename="dianyingtuijian"
+              data-item="{{homedianyingtuijianList[1]}}"   >
+            <view class="list-item-center-left-top">
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">{{homedianyingtuijianList[1].dianyingmingcheng}}</view>
+<image  src="{{homedianyingtuijianList[1].dianyingfengmian}}" mode="aspectFill" class="list-item-center-left-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">导演:{{homedianyingtuijianList[1].daoyan}}</view>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">主演:{{homedianyingtuijianList[1].zhuyan}}</view>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">上映时间:{{homedianyingtuijianList[1].shangyingshijian}}</view>
+            </view>
+            <view class="list-item-center-left-bottom" catchtap="toDetail"
+                  data-tablename="dianyingtuijian"
+                  data-item="{{homedianyingtuijianList[2]}}" >
+                                                            <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">{{homedianyingtuijianList[2].dianyingmingcheng}}</view>
+                                                                                <image  src="{{homedianyingtuijianList[2].dianyingfengmian}}" mode="aspectFill" class="list-item-center-left-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">导演:{{homedianyingtuijianList[2].daoyan}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">主演:{{homedianyingtuijianList[2].zhuyan}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">上映时间:{{homedianyingtuijianList[2].shangyingshijian}}</view>
+                                                                                                                                                            </view>
+
+        </view>
+        <view class="list-item-right-box" >
+            <view  class="list-item-right-top" catchtap="toDetail"
+                   data-tablename="dianyingtuijian"
+                   data-item="{{homedianyingtuijianList[3]}}"   >
+                                                            <view  wx:if="{{true}}"  class="list-item-right-top-title">{{homedianyingtuijianList[3].dianyingmingcheng}}</view>
+                                                                                <image  src="{{homedianyingtuijianList[3].dianyingfengmian}}" mode="aspectFill" class="list-item-right-top-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">导演:{{homedianyingtuijianList[3].daoyan}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">主演:{{homedianyingtuijianList[3].zhuyan}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">上映时间:{{homedianyingtuijianList[3].shangyingshijian}}</view>
+                                                                                                                                                
+            </view>
+            <view  class="list-item-right-bottom" catchtap="toDetail"
+                   data-tablename="dianyingtuijian"
+                   data-item="{{homedianyingtuijianList[4]}}"   >
+                                                            <view  wx:if="{{true}}"  class="list-item-right-bottom-title">{{homedianyingtuijianList[4].dianyingmingcheng}}</view>
+                                                                                <image  src="{{homedianyingtuijianList[4].dianyingfengmian}}" mode="aspectFill" class="list-item-right-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">导演:{{homedianyingtuijianList[4].daoyan}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">主演:{{homedianyingtuijianList[4].zhuyan}}</view>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">上映时间:{{homedianyingtuijianList[4].shangyingshijian}}</view>
+                                                                                                                                                
+            </view>
+        </view>
+    </view>
+
+        <view class="list-item-bottom-box"  catchtap="toDetail"
+          data-tablename="dianyingtuijian"
+          data-item="{{homedianyingtuijianList[5]}}"   >
+<view  wx:if="{{true}}"  class="list-item-bottom-title">电影推荐：{{homedianyingtuijianList[5].dianyingmingcheng}}</view>
+<image  src="{{homedianyingtuijianList[5].dianyingfengmian}}" mode="aspectFill" class="list-item-bottom-img"/>
+<view  wx:if="{{true}}"  class="list-item-bottom-title">电影推荐：{{homedianyingtuijianList[5].daoyan}}</view>
+<view  wx:if="{{true}}"  class="list-item-bottom-title">电影推荐：{{homedianyingtuijianList[5].zhuyan}}</view>
+    </view>
+</view>
+
+</view>
+<!--  样式7ok-->
+<!--  样式8OK-->
+<!--  默认样式9ok-->
+
+</view>
+
+
+
+
+
+
+<view class="max-list-box">
+
+<view class="goods-list-title-box">
+
+<view class="goods-list-title-text">音乐推荐</view>
+<text bind:tap="checkMoreTap" data-tablename="yinletuijian"  class="goods-list-title-more" >更多</text>
+</view>
+
+<!--  样式1,2,3oook-->
+
+<!--  样式444oook-->
+
+<!--  样式5-->
+<view class="list-six" >
+<view  class="list-box">
+    <view class="list-item-top"  catchtap="toDetail"
+          data-tablename="yinletuijian"
+          data-item="{{homeyinletuijianList[0]}}"   >
+<image  src="{{homeyinletuijianList[0].fengmian}}" mode="aspectFill" class="list-item-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-top-title">歌名:{{homeyinletuijianList[0].songname}}</view>
+<view  wx:if="{{true}}"  class="list-item-top-title">歌手:{{homeyinletuijianList[0].singer}}</view>
+    </view>
+    <view class="list-center-box">
+        <view class="list-item-left-box"  catchtap="toDetail"
+              data-tablename="yinletuijian"
+              data-item="{{homeyinletuijianList[1]}}"   >
+            <view class="list-item-center-left-top">
+<image  src="{{homeyinletuijianList[1].fengmian}}" mode="aspectFill" class="list-item-center-left-top-img"/>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">歌名:{{homeyinletuijianList[1].songname}}</view>
+<view  wx:if="{{true}}"  class="list-item-center-left-top-title">歌手:{{homeyinletuijianList[1].singer}}</view>
+            </view>
+            <view class="list-item-center-left-bottom" catchtap="toDetail"
+                  data-tablename="yinletuijian"
+                  data-item="{{homeyinletuijianList[2]}}" >
+                                                            <image  src="{{homeyinletuijianList[2].fengmian}}" mode="aspectFill" class="list-item-center-left-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">歌名:{{homeyinletuijianList[2].songname}}</view>
+                                                                                                                    <view  wx:if="{{true}}"  class="list-item-center-left-bottom-title">歌手:{{homeyinletuijianList[2].singer}}</view>
+                                                                                                                                                            </view>
+
+        </view>
+        <view class="list-item-right-box" >
+            <view  class="list-item-right-top" catchtap="toDetail"
+                   data-tablename="yinletuijian"
+                   data-item="{{homeyinletuijianList[3]}}"   >
+                                                            <image  src="{{homeyinletuijianList[3].fengmian}}" mode="aspectFill" class="list-item-right-top-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-top-title">歌名:{{homeyinletuijianList[3].songname}}</view>
+                                                                                                                    <view  wx:if="{{true}}"  class="list-item-right-top-title">歌手:{{homeyinletuijianList[3].singer}}</view>
+                                                                                                                                                
+            </view>
+            <view  class="list-item-right-bottom" catchtap="toDetail"
+                   data-tablename="yinletuijian"
+                   data-item="{{homeyinletuijianList[4]}}"   >
+                                                            <image  src="{{homeyinletuijianList[4].fengmian}}" mode="aspectFill" class="list-item-right-bottom-img"/>
+                                                                                <view  wx:if="{{true}}"  class="list-item-right-bottom-title">歌名:{{homeyinletuijianList[4].songname}}</view>
+                                                                                                                    <view  wx:if="{{true}}"  class="list-item-right-bottom-title">歌手:{{homeyinletuijianList[4].singer}}</view>
+                                                                                                                                                
+            </view>
+        </view>
+    </view>
+
+        <view class="list-item-bottom-box"  catchtap="toDetail"
+          data-tablename="yinletuijian"
+          data-item="{{homeyinletuijianList[5]}}"   >
+<image  src="{{homeyinletuijianList[5].fengmian}}" mode="aspectFill" class="list-item-bottom-img"/>
+<view  wx:if="{{true}}"  class="list-item-bottom-title">音乐推荐：{{homeyinletuijianList[5].songname}}</view>
+<view  wx:if="{{true}}"  class="list-item-bottom-title">音乐推荐：{{homeyinletuijianList[5].singer}}</view>
+    </view>
+</view>
+
+</view>
+<!--  样式7ok-->
+<!--  样式8OK-->
+<!--  默认样式9ok-->
+
+</view>
+
+
+
+
+
+
+
+
+<!-- 新闻资讯 -->
+<view wx:if="{{false && 3 == 3}}" class="idea newsIdea" >
+<view  class="news-box1">走的够远，才懂得前方依旧长路漫漫</view>
+<view  class="news-box2"></view>
+<view class="news-box3"></view>
+<view  class="news-box4"></view>
+</view>
+<view class="news-box">
+
+
+    <view class="news-title-box">
+        <view class="news-title-text">公告资讯</view>
+        <text class="news-title-more" bind:tap="toNewsList">更多</text>
+    </view>
+    <!--  默认样式1ok,2ok,3ok,4ok-->
+
+<!--  默认样式5ok-->
+<view class="news-list-box">
+    <view  wx:if="{{index==0}}"  class="news-list-item-top" wx:for="{{newsList}}" bind:tap="toNewsDetail" data-id="{{item.id}}" wx:key="index">
+        <image   class="list-item-image-top" src="{{baseURL+'/'+item.picture}}" mode="aspectFill"></image>
+        <view class="list-item-title-top">{{item.title}}</view>
+    </view>
+
+    <view wx:if="{{index>0}}"   class="news-list-item" wx:for="{{newsList}}" bind:tap="toNewsDetail" data-id="{{item.id}}" wx:key="index">
+        <view class="list-item-title">{{item.title}}</view>
+    </view>
+</view>
+
+<!--  默认样式6ok-->
+
+    <!--  默认样式7ok-->
+
+
+
+    <!--  默认样式8ok-->
+
+
+
+</view>
+
+    
+
+
+
+    </view>
+</view>

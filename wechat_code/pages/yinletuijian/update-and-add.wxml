@@ -1,0 +1,63 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+<view class="item-box"    bindtap="uploadfengmian">
+    <view   class="item-label">封面</view>
+    <image  src="{{fengmianPath?fengmianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+
+    <!-- 无   songname 普  -->
+    <view class="item-box">
+        <view class="item-label">歌名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.songname==true}}"  placeholder="歌名" model:value="{{songname}}" />
+    </view>
+
+    <view class="item-box"   bindtap="songfileTap">
+        <view class="item-label">音乐文件</view>
+        <view class="item-text">
+          {{songfile?songfile:'点击上传音乐文件'}}
+        </view>
+    </view>
+
+    <!-- 无   singer 普  -->
+    <view class="item-box">
+        <view class="item-label">歌手</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.singer==true}}"  placeholder="歌手" model:value="{{singer}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">上传时间</view>
+        <view class="down-item-picker"  bindtap="onshangchuanshijianTap">
+            <view class="down-item-picker-text">         {{shangchuanshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showshangchuanshijian}}" bind:dateHandler="shangchuanshijianTap"></com-date>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

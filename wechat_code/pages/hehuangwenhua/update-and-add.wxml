@@ -1,0 +1,52 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+
+    <!-- 无   biaoti 普  -->
+    <view class="item-box">
+        <view class="item-label">标题</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.biaoti==true}}"  placeholder="标题" model:value="{{biaoti}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadfengmian">
+    <view   class="item-label">封面</view>
+    <image  src="{{fengmianPath?fengmianPath:imgIcon}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+    <view class="item-label" >内容类型</view>
+    <picker   class="down-item-picker"     bindchange="neirongleixingChange" value="{{neirongleixingIndex}}"  range="{{neirongleixingList}}">
+                <view class="down-item-picker-text">
+                    {{neirongleixingIndex||neirongleixingIndex==0?neirongleixingList[neirongleixingIndex]:"请选择内容类型"}}
+                </view>
+    </picker>
+</view>
+    <com-edit></com-edit>
+    <view class="item-box"  >
+        <view class="item-label">上传时间</view>
+        <view class="down-item-picker"  bindtap="onshangchuanshijianTap">
+            <view class="down-item-picker-text">         {{shangchuanshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showshangchuanshijian}}" bind:dateHandler="shangchuanshijianTap"></com-date>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>
